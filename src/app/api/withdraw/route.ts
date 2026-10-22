@@ -5,6 +5,13 @@ import Transaction from "@/models/transactionModel";
 import mongoose from "mongoose";
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import User from "@/models/userModel";
+
+import bcryptjs from "bcryptjs";
+
+const PIN_MAX_ATTEMPTS = 3;
+
+const PIN_LOCK_DURATION_MS = 15 * 60 * 1000;
 
 export async function POST(request: NextRequest) {
   try {
@@ -31,6 +38,7 @@ export async function POST(request: NextRequest) {
       accountName,
       amount,
       idempotencyKey,
+      pin,
     } = reqBody;
 
     const numericAmount = Number(amount);
@@ -109,6 +117,156 @@ export async function POST(request: NextRequest) {
       )
     };
 
+    if (!pin) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Transaction PIN is required",
+            },
+            { status: 400 }
+          );
+        }
+    
+        if (!/^\d{4}$/.test(pin)) {
+          return NextResponse.json(
+            {
+              success: false,
+              message: "Transaction PIN must be exactly 4 digits",
+            },
+            { status: 400 }
+          );
+        }
+
+        // -----------------------------
+            // Find sender
+            // -----------------------------
+
+        const senderUser = await User.findById(user.userId);
+
+        // Check if PIN exists
+            // -----------------------------
+        
+            if (!senderUser.transactionPinHash) {
+              return NextResponse.json(
+                {
+                  success: false,
+                  message: "Please create your transaction PIN first",
+                },
+                { status: 400 }
+              );
+            }
+        
+            // -----------------------------
+            // Check PIN lock
+            // -----------------------------
+        
+            if (
+              senderUser.pinLockedUntil &&
+              senderUser.pinLockedUntil > new Date()
+            ) {
+              const remainingMs = senderUser.pinLockedUntil.getTime() - Date.now();
+        
+              const remainingMinutes = Math.ceil(
+                remainingMs / (60 * 1000)
+              );
+        
+              return NextResponse.json(
+                {
+                  success: false,
+                  message: `Transaction PIN is locked. Try again in ${remainingMinutes} minute${
+                    remainingMinutes === 1 ? "" : "s"
+                  }.`,
+                },
+                { status: 403 }
+              );
+            }
+        
+            // -----------------------------
+            // Reset expired lock
+            // -----------------------------
+        
+            if (
+              senderUser.pinLockedUntil &&
+              senderUser.pinLockedUntil <= new Date()
+            ) {
+              senderUser.pinLockedUntil = null;
+              senderUser.pinFailedAttempts = 0;
+        
+              await senderUser.save();
+            }
+        
+            // -----------------------------
+            // Verify transaction PIN
+            // -----------------------------
+        
+            const isPinValid = await bcryptjs.compare(
+              pin,
+              senderUser.transactionPinHash
+            );
+        
+            // -----------------------------
+            // Wrong PIN
+            // -----------------------------
+        
+            if (!isPinValid) {
+              const currentFailedAttempts =
+              senderUser.pinFailedAttempts || 0;
+        
+              senderUser.pinFailedAttempts =
+              currentFailedAttempts + 1;
+        
+              // Lock after 3 failed attempts
+              if (
+                senderUser.pinFailedAttempts >= PIN_MAX_ATTEMPTS
+              ) {
+                senderUser.pinLockedUntil = new Date(
+                  Date.now() + PIN_LOCK_DURATION_MS
+                );
+        
+                await senderUser.save();
+        
+                return NextResponse.json(
+                  {
+                    success: false,
+                    message:
+                      "Too many incorrect PIN attempts. Your transaction PIN has been locked for 15 minutes.",
+                  },
+                  { status: 403 }
+                );
+              }
+        
+              await senderUser.save();
+        
+              const attemptsRemaining =
+                PIN_MAX_ATTEMPTS -
+                senderUser.pinFailedAttempts;
+        
+              return NextResponse.json(
+                {
+                  success: false,
+                  message: `Incorrect transaction PIN. ${attemptsRemaining} attempt${
+                    attemptsRemaining === 1 ? "" : "s"
+                  } remaining.`,
+                },
+                { status: 400 }
+              );
+            }
+        
+            // -----------------------------
+            // Correct PIN
+            // Reset failed attempts
+            // -----------------------------
+        
+            if (
+              senderUser.pinFailedAttempts > 0 ||
+              senderUser.pinLockedUntil
+            ) {
+              senderUser.pinFailedAttempts = 0;
+              senderUser.pinLockedUntil = null;
+        
+              await senderUser.save();
+            }
+    
     /*
      * STEP 1
      * Generate a unique withdrawal reference.
@@ -314,8 +472,7 @@ export async function POST(request: NextRequest) {
       success: true,
       message: "Withdrawal initiated successfully",
       reference,
-      status: transferData.data.status,
-    });
+      status: transferData.data.status});
   } catch (error) {
     console.error("Withdrawal API error:", error);
 

@@ -1,222 +1,263 @@
 # Finova 💳
 
-Finova is a modern fintech web application built with Next.js and TypeScript. It provides users with a digital wallet experience where they can manage their balance, add money, send money, view transactions, and initiate withdrawals.
+### A Modern Full-Stack Digital Wallet Application
 
-The project is being built as a real-world full-stack application to demonstrate authentication, API design, database transactions, payment integration, and secure financial data flows.
+Finova is a fintech web application built with **Next.js, TypeScript, MongoDB, and Paystack**. It provides a digital wallet experience where users can manage their wallet, add funds, transfer money to other Finova users, review transactions, and initiate bank withdrawals.
 
-## 🚀 Features
+Built as a full-stack portfolio project, Finova demonstrates practical authentication, REST API development, database transactions, payment integration, transaction PIN security, and responsive user interface design.
 
-### Authentication
+> 🚧 **Project status:** Actively developed. Some features and payment workflows are still being improved.
 
-* User registration
-* User login
-* JWT-based authentication
-* HTTP-only authentication cookie
-* Protected dashboard routes
-* Password hashing with bcrypt
+## 📸 Application Preview
 
-### Wallet
+<!-- Replace this image with your actual dashboard screenshot. -->
 
-* Automatic wallet creation
-* Wallet balance
-* NGN currency support
-* Secure wallet updates
+![Finova Dashboard](./public/screenshots/dashboard.png)
 
-### Add Money
+*The Finova dashboard provides an overview of the wallet and recent financial activity.*
 
-* Paystack payment integration
-* Payment initialization
-* Payment verification
-* Wallet balance update after successful payment
-* Transaction creation
+## ✨ Features
 
-### Send Money
+### 🔐 Authentication and Account Security
 
-* Send money to another Finova user
-* Recipient lookup
-* Balance validation
-* Prevent self-transfer
-* Atomic MongoDB transactions
-* Debit sender wallet
-* Credit recipient wallet
-* Transaction references
+- User registration and login
+- Password hashing with bcrypt
+- JWT-based authentication
+- HTTP-only authentication cookies
+- Email verification
+- Protected dashboard and API routes
+- Transaction PIN setup and validation
+- Failed PIN attempt limits and temporary locking
 
-### Transactions
+<!-- Add an authentication screenshot if available. -->
 
-* Transaction history
-* Credit and debit transactions
-* Transaction status
-* Transaction references
-* Transaction details page
+![Finova Authentication](./public/screenshots/security.png)
 
-### Withdraw
+### 💰 Digital Wallet
 
-* Nigerian bank selection
-* Bank account verification
-* Account name resolution
-* Withdrawal amount validation
-* Wallet balance validation
-* Pending withdrawal transactions
-* Paystack transfer integration in progress
+- Automatic wallet creation
+- Wallet balance display in Nigerian naira (NGN)
+- Wallet balance updates following supported transactions
+- Add-money workflow
+- Wallet transaction records
 
-### UI
+![Finova Wallet Dashboard](./public/screenshots/dashboard.png)
 
-* Responsive dashboard
-* Mobile-friendly navigation
-* shadcn/ui components
-* Tailwind CSS
-* Lucide icons
-* Loading and error states
-* Toast notifications
+### 💳 Add Money
+
+- Paystack payment integration
+- Payment initialization
+- Payment verification
+- Wallet crediting following successful payment verification
+- Deposit transaction records
+
+![Finova Add Money](./public/screenshots/add-money.png)
+
+### 🔄 Send Money
+
+- Transfer money to another Finova user
+- Recipient lookup
+- Sender balance validation
+- Prevention of self-transfers
+- Transaction PIN verification
+- MongoDB transactions for related wallet updates
+- Transaction references and records
+
+![Finova Send Money](./public/screenshots/send-money.png)
+
+### 🏦 Withdraw Money
+
+- Nigerian bank selection
+- Bank account number entry
+- Account name resolution
+- Withdrawal amount validation
+- Wallet balance validation
+- Transaction PIN verification
+- Withdrawal transaction records and status handling
+
+![Finova Withdrawals](./public/screenshots/withdraw.png)
+
+*Automated bank payouts depend on the withdrawal processing and payment-provider integration being completed and verified.*
+
+### 📊 Transaction History
+
+- Credit and debit transaction records
+- Transaction references
+- Transaction status tracking
+- Recent transactions grouped by date
+- Transaction details
+- Deposit, transfer, and withdrawal activity
+
+![Finova Transaction History](./public/screenshots/transactions.png)
+
+### 🔔 Notifications and Dashboard UI
+
+- Notification dropdown
+- Unread notification counts
+- Mark-as-read functionality
+- Responsive dashboard layout
+- Mobile-friendly navigation
+- Toast notifications
+- Loading and error states
+- Reusable shadcn/ui components
+- Lucide icons and Tailwind CSS styling
+
+![Finova Notifications](./public/screenshots/notifications.png)
 
 ## 🛠️ Tech Stack
 
-### Frontend
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS, shadcn/ui |
+| Icons | Lucide React |
+| Notifications | Sonner |
+| Backend | Next.js App Router, Route Handlers, REST APIs |
+| Authentication | JWT, HTTP-only cookies, bcrypt |
+| Database | MongoDB, MongoDB Atlas |
+| ODM | Mongoose |
+| Payments | Paystack |
+| Development | Git, GitHub, VS Code |
 
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* shadcn/ui
-* Lucide React
-* Sonner
+## 🏗️ Application Architecture
 
-### Backend
-
-* Next.js App Router
-* Next.js Route Handlers
-* REST APIs
-* JWT authentication
-* bcrypt
-* Mongoose
-
-### Database
-
-* MongoDB
-* MongoDB Atlas
-
-### Payments
-
-* Paystack
-
-### Development
-
-* Git
-* GitHub
-* VS Code
-
-## 🏗️ Architecture
-
-Finova uses the Next.js App Router for both the frontend and backend.
+Finova uses the Next.js App Router for both its frontend and backend API endpoints.
 
 ```text
 User
- │
- ▼
+  |
+  v
 Next.js Frontend
- │
- ▼
-API Route
- │
- ├── Authentication
- │
- ├── Validation
- │
- ├── Business Logic
- │
- ▼
+  |
+  v
+API Route Handlers
+  |
+  +--> Authentication and Authorization
+  |
+  +--> Input Validation
+  |
+  +--> Business Logic
+  |
+  +--> Database Operations
+  |
+  +--> Payment Provider Integration
+  |
+  v
 MongoDB / Paystack
- │
- ▼
-Response
- │
- ▼
-Frontend
+  |
+  v
+API Response
+  |
+  v
+Frontend Update
 ```
 
-## 💰 Financial Data Flow
+## 💸 How Financial Operations Work
 
-### Add Money
+### Add Money Flow
 
 ```text
-User
- ↓
-Enter amount
- ↓
-Paystack payment initialization
- ↓
-Paystack checkout
- ↓
+User enters an amount
+        |
+        v
+Payment initialization API
+        |
+        v
+Paystack Checkout
+        |
+        v
 Payment verification
- ↓
-Wallet credited
- ↓
-Credit transaction created
+        |
+        v
+Verified payment processed
+        |
+        v
+Wallet credited and transaction recorded
 ```
 
-### Send Money
+The server must verify payment status and reference before crediting a wallet. A frontend redirect alone is not proof that a payment succeeded.
+
+### Send Money Flow
 
 ```text
-Sender
- ↓
-Enter recipient
- ↓
-Validate recipient
- ↓
-Check sender balance
- ↓
+Sender enters recipient and amount
+        |
+        v
+Validate recipient and transaction PIN
+        |
+        v
+Check sender wallet balance
+        |
+        v
 MongoDB transaction
- ├── Debit sender
- ├── Credit recipient
- ├── Create sender transaction
- └── Create recipient transaction
- ↓
-Commit
+        |
+        +--> Debit sender wallet
+        |
+        +--> Credit recipient wallet
+        |
+        +--> Record transaction activity
+        |
+        v
+Commit database transaction
 ```
 
-### Withdraw
+Using a database transaction helps ensure related wallet updates succeed together or are rolled back together.
+
+### Withdrawal Flow
 
 ```text
-User
- ↓
-Select bank
- ↓
-Enter account number
- ↓
-Verify account
- ↓
-Enter amount
- ↓
-Check wallet balance
- ↓
-Create withdrawal
- ↓
-Debit wallet
- ↓
-Create pending transaction
- ↓
-Bank transfer processing
+User selects a bank
+        |
+        v
+Resolve account name
+        |
+        v
+Enter amount and transaction PIN
+        |
+        v
+Validate account, amount, and balance
+        |
+        v
+Create withdrawal transaction
+        |
+        v
+Process withdrawal according to its status
 ```
 
-## 🔐 Security
+Actual bank payouts require a completed, tested payout integration and appropriate reconciliation and failure-handling logic.
 
-Finova is designed with security principles in mind.
+## 🔒 Security Considerations
 
-* Passwords are hashed before storage
-* JWT authentication uses HTTP-only cookies
-* Paystack secret keys remain server-side
-* Protected API routes require authentication
-* Users can only access their own wallet data
-* Wallet transfers use MongoDB transactions
-* Financial operations validate balances before processing
-* Environment variables are used for secrets
+Security is an important part of Finova's development.
 
-> Never commit `.env.local` or any other file containing API keys, database credentials, or authentication secrets.
+- Passwords are hashed before storage.
+- JWT authentication uses HTTP-only cookies.
+- Protected API routes enforce authentication.
+- API inputs and financial amounts are validated.
+- Transaction PINs are verified on the server.
+- PIN attempts can be limited to reduce brute-force attempts.
+- Wallet transfers use MongoDB transactions where supported.
+- Payment verification is performed on the server.
+- API credentials and database connection strings are stored in environment variables.
+
+**Important:** These measures do not, by themselves, establish that the application is production-ready. Financial applications also need comprehensive authorization checks, idempotent payment processing, reconciliation, audit logs, monitoring, fraud prevention, and thorough security testing.
+
+Never commit `.env.local` or expose private API keys in client-side code.
 
 ## 📁 Project Structure
 
 ```text
 finova/
+├── public/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── add-money.png
+│       ├── send-money.png
+│       ├── withdraw.png
+│       ├── transactions.png
+│       ├── security.png
+│       └── notifications.png
+│
 ├── src/
 │   ├── app/
 │   │   ├── api/
@@ -243,19 +284,30 @@ finova/
 │   ├── helpers/
 │   └── models/
 │
-├── public/
 ├── .env.local
 ├── .gitignore
 ├── package.json
 └── README.md
 ```
 
+*This is a simplified overview. Your actual folders and API routes may differ as development continues.*
+
 ## ⚙️ Getting Started
+
+### Prerequisites
+
+Before running Finova, make sure you have:
+
+- Node.js and npm installed
+- A MongoDB database or MongoDB Atlas account
+- A Paystack account and appropriate API keys for payment testing
 
 ### 1. Clone the repository
 
+Replace `YOUR_GITHUB_USERNAME` with your GitHub username.
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/finova.git
+git clone https://github.com/YOUR_GITHUB_USERNAME/finova.git
 cd finova
 ```
 
@@ -267,17 +319,19 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a `.env.local` file:
+Create a `.env.local` file in the project root:
 
 ```env
-MONGODB_URI=
-JWT_SECRET=
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
 
-PAYSTACK_SECRET_KEY=
-PAYSTACK_PUBLIC_KEY=
+PAYSTACK_SECRET_KEY=your_paystack_secret_key
+PAYSTACK_PUBLIC_KEY=your_paystack_public_key
 ```
 
-Never commit this file to GitHub.
+Use the exact environment variable names expected by your implementation. If your code uses different names, update this example to match.
+
+Keep all secret keys private and use Paystack's test credentials when testing payments.
 
 ### 4. Start the development server
 
@@ -285,80 +339,71 @@ Never commit this file to GitHub.
 npm run dev
 ```
 
-Open:
+Open the local URL shown in your terminal. It is commonly:
 
 ```text
-http://localhost:3001
+http://localhost:3000
 ```
 
-## 🧪 Development
+If port 3000 is already occupied, Next.js may start on another port, such as `3001`.
 
-Finova is currently under active development.
+## 🧪 Development Status
 
-Some features are complete while others are still being developed and improved.
+Finova is being developed incrementally. The table below describes the intended areas of the project; individual workflows should be tested before being described as production-ready.
 
-Current development focus:
-
-```text
-Authentication       ✅
-Wallet               ✅
-Add Money            ✅
-Send Money           ✅
-Transactions         ✅
-Transaction Details  ✅
-Withdraw             🔄
-Profile              ⏳
-Settings             ⏳
-Notifications        ⏳
-Airtime              ⏳
-Data                 ⏳
-Bills                ⏳
-Admin Dashboard      ⏳
-```
+| Feature | Status |
+|---|---|
+| Registration and login | Implemented; ongoing testing |
+| Email verification | Implemented; ongoing testing |
+| Wallet | Implemented; ongoing testing |
+| Add money | Integrated; payment-flow testing required |
+| Send money | Implemented; ongoing testing |
+| Transaction history | Implemented; ongoing testing |
+| Transaction PIN | Implemented; ongoing testing |
+| Notifications | Implemented; ongoing testing |
+| Withdrawal | Under development and testing |
+| Automated bank payouts | Integration and verification required |
+| Airtime, data, and bill payments | Planned |
+| Admin dashboard | Planned |
 
 ## 🧠 What This Project Demonstrates
 
-Finova is more than a UI project. It demonstrates practical full-stack concepts including:
+Finova provides practical experience with:
 
-* REST API design
-* Authentication and authorization
-* JWT sessions
-* Database modeling
-* MongoDB relationships
-* Atomic database transactions
-* Payment integration
-* Financial data flow
-* API validation
-* Error handling
-* Protected routes
-* Client/server data flow
-* Transaction references
-* Pending/success/failed states
-* Third-party API integration
+- Full-stack application development
+- Next.js App Router and server-side API routes
+- React and TypeScript
+- REST API design
+- Authentication and authorization
+- Password hashing and cookie-based sessions
+- MongoDB data modeling with Mongoose
+- Atomic database transactions
+- Payment gateway integration
+- Financial validation and transaction states
+- Error handling and API responses
+- Third-party API integration
+- Responsive user interface development
+- Git and GitHub project management
 
 ## ⚠️ Disclaimer
 
-Finova is a personal development and portfolio project.
+Finova is a personal development and portfolio project. It is not represented as a licensed financial service or a production-ready platform for holding or transferring real customer funds.
 
-It is not intended to hold or process real customer funds in production.
-
-Before using a system like this commercially, additional security, compliance, regulatory, fraud-prevention, monitoring, auditing, and payment-provider requirements would need to be implemented.
+Any commercial launch would require appropriate regulatory and compliance review, security assessments, payment-provider approval, reliable reconciliation, fraud prevention, monitoring, and additional operational safeguards.
 
 ## 👨‍💻 Author
 
 **Ahmad Muhammad Tijjani**
 
-Aspiring Full-Stack Developer focused on building practical applications with:
+Aspiring Full-Stack Developer focused on building practical web applications using React, Next.js, TypeScript, MongoDB, REST APIs, and authentication.
 
-* React
-* Next.js
-* TypeScript
-* MongoDB
-* REST APIs
-* Authentication
+- GitHub: [Ahmad-Teejay](https://github.com/Ahmad-Teejay)
+- LinkedIn: [Ahmad Muhammad Tijjani](https://www.linkedin.com/in/ahmad-muhammad-tijjani-87410b30a/)
 
 ## 📌 Project Status
 
-🚧 **Finova is actively being developed.**
+Finova is actively being developed and improved.
 
-The goal is to continue turning Finova into a complete fintech application while learning real-world backend architecture, system design, API development, database transactions, and secure financial workflows.
+The goal is to build a stronger full-stack fintech portfolio project while gaining practical experience in backend architecture, database transactions, payment integration, application security, and real-world software development.
+
+If you find the project interesting, feel free to explore the repository and follow its progress.

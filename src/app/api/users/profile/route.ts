@@ -61,7 +61,7 @@ export async function PATCH(request: Request) {
       );
     }
 
-    if (username.length < 3) {
+    if (username.length < 3 || username.length > 30) {
       return NextResponse.json(
         {
           success: false,

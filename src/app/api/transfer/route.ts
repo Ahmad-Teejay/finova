@@ -124,8 +124,7 @@ export async function POST(request: NextRequest) {
       senderUser.pinLockedUntil &&
       senderUser.pinLockedUntil > new Date()
     ) {
-      const remainingMs =
-        senderUser.pinLockedUntil.getTime() - Date.now();
+      const remainingMs = senderUser.pinLockedUntil.getTime() - Date.now();
 
       const remainingMinutes = Math.ceil(
         remainingMs / (60 * 1000)

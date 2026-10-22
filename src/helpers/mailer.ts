@@ -48,3 +48,35 @@ export async function sendVerificationEmail(
     `,
   });
 }
+
+export async function sendResendVerificationEmail(
+  email: string,
+  verificationUrl: string
+) {
+  return transporter.sendMail({
+    from: {
+      name: "Finova",
+      address: "hello@finova.test",
+    },
+    to: email,
+    subject: "Verify your Finova email address",
+    text: `Please verify your Finova email using this link: ${verificationUrl}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; padding: 24px;">
+        <h2>Verify your Finova email</h2>
+        <p>You requested a new verification link for your Finova account.</p>
+        <p>
+          <a
+            href="${verificationUrl}"
+            style="background: #10b981; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px;"
+          >
+            Verify Email
+          </a>
+        </p>
+        <p>This link expires after 30 minutes.</p>
+        <p>If you did not request this email, you can ignore it.</p>
+      </div>
+    `,
+  });
+}
+
