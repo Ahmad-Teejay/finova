@@ -1,28 +1,35 @@
+import "server-only";
 import nodemailer from "nodemailer";
 
-const host = process.env.MAILTRAP_HOST;
-const port = Number(process.env.MAILTRAP_PORT);
-const user = process.env.MAILTRAP_USER;
-const password = process.env.MAILTRAP_PASSWORD;
+function createTransporter() {
+  const readEnv = (name: string): string | undefined => process.env[name];
 
-if (!host || !port || !user || !password) {
-  throw new Error("Mailtrap environment variables are missing");
+  const host = readEnv("MAILTRAP_HOST");
+  const port = Number(readEnv("MAILTRAP_PORT"));
+  const user = readEnv("MAILTRAP_USER");
+  const password = readEnv("MAILTRAP_PASSWORD");
+
+  if (!host || !port || !user || !password) {
+    throw new Error("Mailtrap environment variables are missing");
+  }
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: {
+      user,
+      pass: password,
+    },
+  });
 }
-
-const transporter = nodemailer.createTransport({
-  host,
-  port,
-  secure: port === 465,
-  auth: {
-    user,
-    pass: password,
-  },
-});
 
 export async function sendVerificationEmail(
   email: string,
   verificationUrl: string
 ) {
+  const transporter = createTransporter();
+
   return transporter.sendMail({
     from: {
       name: "Finova",
@@ -53,6 +60,8 @@ export async function sendResendVerificationEmail(
   email: string,
   verificationUrl: string
 ) {
+  const transporter = createTransporter();
+
   return transporter.sendMail({
     from: {
       name: "Finova",
@@ -68,7 +77,7 @@ export async function sendResendVerificationEmail(
         <p>
           <a
             href="${verificationUrl}"
-            style="background: #10b981; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px;"
+            style="display: inline-block; background: #10b981; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px;"
           >
             Verify Email
           </a>
@@ -79,4 +88,3 @@ export async function sendResendVerificationEmail(
     `,
   });
 }
-
