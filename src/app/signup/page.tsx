@@ -17,13 +17,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -134,9 +127,9 @@ export default function SignupPage() {
         </section>
 
         {/* Signup form */}
-        <section className="flex items-center justify-center px-5 py-8 sm:px-10 sm:py-12 xl:px-14">
+        <section className="flex min-w-0 items-center justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12 xl:px-14">
           <div className="w-full max-w-md">
-            <div className="mb-8 lg:hidden">
+            <div className="mb-8 text-center lg:hidden">
               <Link href="/login" className="inline-flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-[#071A3D] via-[#0B2855] to-[#06142E] text-white shadow-lg">
                   <Wallet className="h-5 w-5" />
@@ -147,7 +140,7 @@ export default function SignupPage() {
               </Link>
             </div>
 
-            <div className="mb-7">
+            <div className="mb-7 text-center">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-blue-900/70">
                 Get started
               </p>
@@ -161,16 +154,8 @@ export default function SignupPage() {
               </p>
             </div>
 
-            <Card className="border-0 bg-transparent shadow-none">
-              <CardHeader className="hidden p-0">
-                <CardTitle>Create your Finova account</CardTitle>
-                <CardDescription>
-                  Enter your details to get started.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="p-0">
-                <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="w-full">
+                <form onSubmit={handleSubmit} className="w-full space-y-5">
                   <div className="space-y-2">
                     <Label htmlFor="fullName" className="font-semibold text-slate-700">
                       Full name
@@ -186,7 +171,7 @@ export default function SignupPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, fullName: e.target.value })
                       }
-                      className="h-12 rounded-xl border-slate-200 bg-white shadow-none focus-visible:ring-blue-900"
+                      className="h-12 w-full rounded-xl border-slate-200 bg-white px-4 py-0 shadow-none focus-visible:ring-blue-900"
                     />
                   </div>
 
@@ -205,7 +190,7 @@ export default function SignupPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, username: e.target.value })
                       }
-                      className="h-12 rounded-xl border-slate-200 bg-white shadow-none focus-visible:ring-blue-900"
+                      className="h-12 w-full rounded-xl border-slate-200 bg-white px-4 py-0 shadow-none focus-visible:ring-blue-900"
                     />
                   </div>
 
@@ -224,7 +209,7 @@ export default function SignupPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="h-12 rounded-xl border-slate-200 bg-white shadow-none focus-visible:ring-blue-900"
+                      className="h-12 w-full rounded-xl border-slate-200 bg-white px-4 py-0 shadow-none focus-visible:ring-blue-900"
                     />
                   </div>
 
@@ -243,7 +228,7 @@ export default function SignupPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="h-12 rounded-xl border-slate-200 bg-white shadow-none focus-visible:ring-blue-900"
+                      className="h-12 w-full rounded-xl border-slate-200 bg-white px-4 py-0 shadow-none focus-visible:ring-blue-900"
                     />
                   </div>
 
@@ -252,7 +237,7 @@ export default function SignupPage() {
                       Password
                     </Label>
 
-                    <div className="relative">
+                    <div className="relative w-full">
                       <Input
                         id="password"
                         type={showPassword ? "text" : "password"}
@@ -264,7 +249,7 @@ export default function SignupPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, password: e.target.value })
                         }
-                        className="h-12 rounded-xl border-slate-200 bg-white pr-12 shadow-none focus-visible:ring-blue-900"
+                        className="h-12 w-full rounded-xl border-slate-200 bg-white px-4 py-0 pr-12 shadow-none focus-visible:ring-blue-900"
                       />
 
                       <button
@@ -327,11 +312,11 @@ export default function SignupPage() {
                     </Link>
                   </p>
                 </form>
-              </CardContent>
-            </Card>
+            </div>
           </div>
         </section>
       </div>
     </main>
   );
 }
+
